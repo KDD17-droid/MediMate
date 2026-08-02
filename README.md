@@ -1,10 +1,10 @@
-# MediMate — Privacy-First Multimodal Health Triage Assistant
+# MediMate — Privacy-First Multimodal Health Triage Assistant:
 
 MediMate is a health-education chatbot that helps people get safe, scoped
 guidance on non-emergency symptoms — while automatically protecting their
 personal information and reading responses aloud for accessibility.
 
-## The problem it solves
+## The problem it solves:
 
 People often type sensitive personal details (names, phone numbers, emails)
 directly into AI chat tools without thinking about where that data goes.
@@ -14,15 +14,15 @@ prompt — MediMate adds a real privacy layer and a real accessibility layer
 on top, using dedicated Azure AI services for each job, not a single model
 doing everything.
 
-## How it works — 3 Azure AI services, each with a distinct job
+## How it works — 3 Azure AI services, each with a distinct job:
 
-| Service | Purpose in MediMate |
-|---|---|
-| **Azure OpenAI** | The core medical-scope assistant. Answers in-scope health questions, declines out-of-scope ones, and flags emergencies, guided by a custom system prompt. |
+| Service                                        | Purpose in MediMate                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Azure OpenAI**                               | The core medical-scope assistant. Answers in-scope health questions, declines out-of-scope ones, and flags emergencies, guided by a custom system prompt.                                                                                                                                        |
 | **Azure AI Language** (PII Entity Recognition) | Every message is scanned and personal identifiers (names, phone numbers, emails, etc.) are detected and redacted **before** the message is sent to the LLM or logged anywhere. The UI shows the user exactly what was redacted, so the privacy protection is visible, not just a backend detail. |
-| **Azure AI Speech** (Neural Text-to-Speech) | Every bot reply can be read aloud in a natural voice via a "🔊 Listen" button — useful for elderly users, visually impaired users, or anyone who wants an audio answer instead of reading text. |
+| **Azure AI Speech** (Neural Text-to-Speech)    | Every bot reply can be read aloud in a natural voice via a "🔊 Listen" button — useful for elderly users, visually impaired users, or anyone who wants an audio answer instead of reading text.                                                                                                  |
 
-### Flow
+### Flow:
 
 ```
 User message
@@ -44,7 +44,7 @@ Azure AI Speech — Text-to-Speech
 Audio played back to user
 ```
 
-## Run locally
+## Run locally:
 
 1. Install dependencies:
 
@@ -73,7 +73,7 @@ independently optional too: if their keys are missing, those specific
 features (PII redaction, voice playback) are silently skipped and the rest of
 the app keeps working.
 
-## Provisioning the Azure resources (student subscription)
+## Provisioning the Azure resources (student subscription):
 
 Run these with the Azure CLI (`az login` first):
 
@@ -111,7 +111,7 @@ az cognitiveservices account show --name <resource-name> --resource-group medima
 
 Put these into `.env` (see `.env.example`).
 
-## Deploy to Azure App Service
+## Deploy to Azure App Service:
 
 ```bash
 az webapp up \
@@ -140,7 +140,7 @@ az webapp config appsettings set --name medimate-app --resource-group medimate-r
 
 Your live URL will be `https://medimate-app.azurewebsites.net`.
 
-## Suggested demo script (fits in ~2 minutes)
+## Suggested demo script (fits in ~2 minutes):
 
 1. **Show the status bar** — point out the three Azure AI service chips are
    live (OpenAI / Language / Speech).
@@ -157,14 +157,14 @@ Your live URL will be `https://medimate-app.azurewebsites.net`.
 7. Close by naming the 3 services and the one-line pitch: "privacy-first,
    voice-accessible health triage — not just an LLM wrapper."
 
-## Tech stack
+## Tech stack:
 
 - Node.js + Express backend
 - Vanilla HTML/CSS/JS frontend (no framework, kept intentionally lightweight)
 - Azure OpenAI, Azure AI Language, Azure AI Speech via REST/SDK calls in
   `src/server.js`
 
-## Safety & scope
+## Safety & scope:
 
 MediMate provides general health education only. It does not diagnose,
 prescribe, or replace a licensed clinician, and it explicitly redirects
