@@ -1,0 +1,16 @@
+{
+  "name": "medimate",
+  "version": "1.0.0",
+  "description": "MediMate - Medical scope assistant bot",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "openai": "^6.45.0"
+  }
+}

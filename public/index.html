@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediMate — Health guidance that protects your privacy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="mark">
+          <span class="mark-glyph" aria-hidden="true">✚</span>
+          <span class="mark-text">MediMate</span>
+        </div>
+        <p class="tagline">
+          Health guidance you can trust — and can't be traced back to you.
+        </p>
+      </div>
+      <svg
+        class="pulse-divider"
+        viewBox="0 0 1200 40"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          class="pulse-path"
+          d="M0,20 L280,20 L310,20 L330,4 L350,36 L370,20 L400,20 L1200,20"
+          fill="none"
+        />
+      </svg>
+    </header>
+
+    <main class="layout">
+      <aside class="rail">
+        <section class="panel vitals-panel">
+          <h2 class="panel-label">Services on the chart</h2>
+          <div id="statusBar" class="vitals">
+            <p class="vitals-loading">Reading vitals…</p>
+          </div>
+        </section>
+
+        <section class="panel directive-panel">
+          <details class="directive" open>
+            <summary>
+              <h2 class="panel-label">Assistant directive</h2>
+              <span class="directive-hint">view / edit</span>
+            </summary>
+            <p class="directive-note">
+              This is the exact instruction MediMate follows on every reply —
+              edit it and your next message will use the new rules.
+            </p>
+            <textarea
+              id="systemPrompt"
+              placeholder="Define bot role, scope, and refusal rules"
+            >You are MediMate, a cautious and supportive AI medical assistant.
+You can only provide general health education related to symptoms, prevention, wellness, and non-emergency guidance.
+You must not diagnose definitively, prescribe medicines, or replace a licensed clinician.
+If a user asks anything outside the medical/health scope (coding, finance, travel, entertainment, etc.), politely decline and offer to help with health-related questions.
+If a user mentions severe symptoms (like chest pain, trouble breathing, stroke signs, severe bleeding, or suicidal thoughts), clearly advise immediate emergency care.</textarea
+            >
+          </details>
+        </section>
+
+        <p class="fine-print">
+          General health education only. Not a diagnosis, not a
+          prescription, not a substitute for a licensed clinician. In an
+          emergency, contact local emergency services immediately.
+        </p>
+      </aside>
+
+      <section class="consult panel">
+        <div class="consult-head">
+          <h2 class="panel-label">Consultation</h2>
+          <p class="consult-note">
+            Ask a health question. Try adding a name or phone number to see
+            Azure&nbsp;AI&nbsp;Language redact it live, and use
+            <strong>Play reply</strong> to hear Azure&nbsp;AI&nbsp;Speech
+            read the answer aloud.
+          </p>
+        </div>
+
+        <div id="chatBox" class="ticket-log" aria-live="polite">
+          <article class="ticket ticket-bot">
+            <div class="ticket-meta">
+              <span class="ticket-no">No. 000</span>
+              <span class="ticket-who">MediMate</span>
+            </div>
+            <p class="ticket-body">
+              Hi, I'm MediMate. Ask me health questions only — anything you
+              share that looks like a personal identifier gets redacted
+              before I ever process it.
+            </p>
+          </article>
+        </div>
+
+        <form id="composerForm" class="composer" autocomplete="off">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Describe what you're feeling…"
+            aria-label="Your message to MediMate"
+          />
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <audio id="ttsAudio" style="display: none"></audio>
+    <script src="app.js"></script>
+  </body>
+</html>
